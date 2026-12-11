@@ -185,6 +185,12 @@ class LatexCompilerTests(TestCase):
         ),
     )
     def test_failed_compilation_returns_log(self, run_mock):
+        def failed_run(command, **kwargs):
+            kwargs["stdout"].write(b"x" * 5000 + b"error output")
+            return subprocess.CompletedProcess(command, 1)
+
+        run_mock.side_effect = failed_run
         with self.assertRaises(LatexCompilationError) as error:
             compile_latex("\\begin{document}broken")
-        self.assertIn("error output", error.exception.message)
+        self.assertLessEqual(len(error.exception.message), 4000)
+        self.assertTrue(error.exception.message.endswith("error output"))
