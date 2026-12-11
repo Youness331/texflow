@@ -80,12 +80,12 @@ function renderDocuments() {
     return;
   }
 
-  for (const document of documents) {
+  for (const savedDocument of documents) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = `list-group-item list-group-item-action document-item${document.id === activeDocumentId ? " active" : ""}`;
-    button.textContent = document.title;
-    button.addEventListener("click", () => openDocument(document.id));
+    button.className = `list-group-item list-group-item-action document-item${savedDocument.id === activeDocumentId ? " active" : ""}`;
+    button.textContent = savedDocument.title;
+    button.addEventListener("click", () => openDocument(savedDocument.id));
     documentList.append(button);
   }
 }
@@ -114,7 +114,11 @@ async function loadDocuments() {
   try {
     documents = await apiRequest("/documents/");
     renderDocuments();
-    saveStatus.textContent = documents.length ? "Select a document" : "Create a document";
+    if (documents.length) {
+      await openDocument(documents[0].id);
+    } else {
+      saveStatus.textContent = "Create a document";
+    }
   } catch (error) {
     showError(`Could not load documents: ${error.message}`);
     saveStatus.textContent = "Connection error";
