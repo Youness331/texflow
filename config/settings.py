@@ -43,6 +43,8 @@ LANGUAGE_CODE = "en-us"
 
 MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT", BASE_DIR / "media"))
 MEDIA_URL = "/media/"
+PDFLATEX_COMMAND = os.environ.get("PDFLATEX_COMMAND", "pdflatex")
+PDFLATEX_TIMEOUT = int(os.environ.get("PDFLATEX_TIMEOUT", "20"))
 
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
