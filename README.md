@@ -23,6 +23,15 @@ The API is available at `http://127.0.0.1:8000/api/`. Configure the compiler
 with `PDFLATEX_COMMAND` if it is not on `PATH`; `PDFLATEX_TIMEOUT` sets the
 compilation timeout in seconds (default: 20).
 
+## Browser editor
+
+Open `http://127.0.0.1:8000/` after starting Django to use the Bootstrap editor.
+It lists saved documents, creates new ones, autosaves edits, and compiles the
+saved source into an in-page PDF preview. Use **Download PDF** for the compiled
+version. `Ctrl+S` / `Cmd+S` saves, `Ctrl+Enter` / `Cmd+Enter` compiles, and Tab
+in the source editor inserts two spaces. Bootstrap CSS is loaded from jsDelivr,
+so the browser needs network access to style the page.
+
 ## API
 
 All request and response bodies use JSON except PDF downloads.

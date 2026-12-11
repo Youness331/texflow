@@ -3,9 +3,9 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+from django.contrib.staticfiles import finders
 from django.test import TestCase, override_settings
 from django.urls import reverse
-from django.contrib.staticfiles import finders
 from rest_framework.test import APIClient
 
 from .latex import (
@@ -204,4 +204,7 @@ class EditorPageTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "TexFlow")
         self.assertContains(response, "/static/editor.js")
+        self.assertContains(response, 'id="latex-source"')
+        self.assertContains(response, 'id="compile-button"')
+        self.assertContains(response, 'id="pdf-preview"')
         self.assertIsNotNone(finders.find("editor.js"))

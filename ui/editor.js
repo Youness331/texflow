@@ -163,7 +163,9 @@ function scheduleSave() {
   updateSourceCount();
   window.clearTimeout(saveTimer);
   saveTimer = window.setTimeout(() => {
-    saveDocument().catch(() => {});
+    saveDocument().catch((error) => {
+      console.error("Document autosave failed:", error);
+    });
   }, 800);
 }
 
