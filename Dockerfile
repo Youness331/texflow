@@ -10,7 +10,9 @@ RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y \
         texlive-fonts-recommended \
         texlive-latex-base \
+        texlive-latex-extra \
         texlive-latex-recommended \
+        texlive-pictures \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
