@@ -52,6 +52,19 @@ function updateSourceCount() {
   sourceCount.textContent = `${sourceInput.value.length.toLocaleString()} / 200,000`;
 }
 
+function handleEditorKeydown(event) {
+  if (event.key === "Tab") {
+    event.preventDefault();
+    sourceInput.setRangeText(
+      "  ",
+      sourceInput.selectionStart,
+      sourceInput.selectionEnd,
+      "end",
+    );
+    sourceInput.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}
+
 function renderDocuments() {
   documentList.replaceChildren();
   if (documents.length === 0) {
@@ -194,6 +207,13 @@ saveButton.addEventListener("click", async () => {
 newDocumentButton.addEventListener("click", createDocument);
 titleInput.addEventListener("input", scheduleSave);
 sourceInput.addEventListener("input", scheduleSave);
+sourceInput.addEventListener("keydown", handleEditorKeydown);
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+    event.preventDefault();
+    saveButton.click();
+  }
+});
 
 loadDocuments();
 updateSourceCount();
