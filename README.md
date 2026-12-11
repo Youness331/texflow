@@ -5,9 +5,11 @@ and downloading generated PDFs.
 
 ## Run with Docker (recommended)
 
-Docker Compose builds the Django backend with `pdflatex` and the LaTeX packages
-used by the starter document. You do not need to install Python or a TeX
-distribution on your machine.
+Docker Compose builds the Django backend with `pdflatex` and common TeX Live
+collections, including the extra LaTeX packages and TikZ used by CV templates.
+You do not need to install Python or a TeX distribution on your machine.
+If you already have an older image, rebuild it with `docker compose up --build`;
+your database and compiled-PDF volumes are preserved.
 
 ```powershell
 docker compose up --build
