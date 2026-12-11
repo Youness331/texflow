@@ -15,6 +15,7 @@ ALLOWED_HOSTS = [
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
+    "django.contrib.staticfiles",
     "rest_framework",
     "documents",
 ]
@@ -54,6 +55,8 @@ LANGUAGE_CODE = "en-us"
 
 MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT", BASE_DIR / "media"))
 MEDIA_URL = "/media/"
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "ui"]
 PDFLATEX_COMMAND = os.environ.get("PDFLATEX_COMMAND", "pdflatex")
 PDFLATEX_TIMEOUT = int(os.environ.get("PDFLATEX_TIMEOUT", "20"))
 

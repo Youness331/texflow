@@ -1,4 +1,5 @@
 <!doctype html>
+{% load static %}
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -119,7 +120,7 @@
           </div>
           <div id="editor-alert" class="alert alert-danger rounded-0 mb-0 d-none" role="alert"></div>
           <label class="visually-hidden" for="latex-source">LaTeX source</label>
-          <textarea id="latex-source" class="form-control source-editor rounded-0 p-3 p-lg-4" spellcheck="false" aria-label="LaTeX source"></textarea>
+          <textarea id="latex-source" class="form-control source-editor rounded-0 p-3 p-lg-4" maxlength="200000" spellcheck="false" aria-label="LaTeX source"></textarea>
           <div class="d-flex justify-content-between border-top px-3 py-2 small text-muted">
             <span>Changes are saved to this document</span>
             <span id="source-count">0 / 200,000</span>
@@ -143,5 +144,6 @@
       </section>
     </div>
   </main>
+  <script src="{% static 'editor.js' %}" defer></script>
 </body>
 </html>
