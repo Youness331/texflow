@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: .
+    init: true
+    ports:
+      - "${TEXFLOW_PORT:-8000}:8000"
+    environment:
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      PDFLATEX_COMMAND: "pdflatex"
+      PDFLATEX_TIMEOUT: "20"
+    volumes:
+      - database:/data
+      - compiled-pdfs:/media
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  database:
+  compiled-pdfs:

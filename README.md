@@ -3,11 +3,36 @@
 A Django REST API for saving LaTeX documents, compiling immutable PDF versions,
 and downloading generated PDFs.
 
+## Run with Docker (recommended)
+
+Docker Compose builds the Django backend with `pdflatex` and the LaTeX packages
+used by the starter document. You do not need to install Python or a TeX
+distribution on your machine.
+
+```powershell
+docker compose up --build
+```
+
+Open `http://127.0.0.1:8000/` for the editor or
+`http://127.0.0.1:8000/api/documents/` for the API. The container runs database
+migrations on startup. Docker named volumes keep the SQLite database and
+compiled PDFs between restarts; `docker compose down` stops the service without
+deleting that data.
+
+If port 8000 is already in use, choose another host port in PowerShell:
+
+```powershell
+$env:TEXFLOW_PORT = "8001"
+docker compose up --build
+```
+
+The editor and API will then be available on port 8001.
+
 ## Requirements and local setup
 
 - Python 3.10+
-- A `pdflatex` executable available on `PATH` (for example, from MiKTeX or TeX
-  Live)
+- A `pdflatex` executable available on `PATH` (only when running Django
+  directly on the host; the Docker image includes it)
 
 From the project directory:
 
@@ -80,8 +105,10 @@ compilation timeout returns `504`. Each error includes an `error.code` and
 ## Security and deployment
 
 This is an unauthenticated development API; do not expose it publicly as-is.
-It disables TeX shell escape and applies a timeout, but these controls do not
-isolate TeX file access. Before accepting untrusted LaTeX in production, run
-compilation in an OS/container sandbox with restricted filesystem and network
-access, resource limits, and no application secrets. Add authentication,
-authorization, and request throttling before exposing document operations.
+The Docker image runs as a non-root user, disables TeX shell escape, and applies
+a compilation timeout, but these controls do not provide complete isolation
+from TeX file access or resource exhaustion. Before accepting untrusted LaTeX
+in production, run compilation in a separate worker with restricted filesystem
+and network access, resource limits, and no application secrets. Add
+authentication, authorization, and request throttling before exposing document
+operations.
