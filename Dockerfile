@@ -13,6 +13,7 @@ RUN apt-get update \
         texlive-latex-extra \
         texlive-latex-recommended \
         texlive-pictures \
+        lmodern \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
