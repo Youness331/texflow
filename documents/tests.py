@@ -3,6 +3,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
+from django.contrib.staticfiles import finders
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from rest_framework.test import APIClient
@@ -194,3 +195,16 @@ class LatexCompilerTests(TestCase):
             compile_latex("\\begin{document}broken")
         self.assertLessEqual(len(error.exception.message), 4000)
         self.assertTrue(error.exception.message.endswith("error output"))
+
+
+class EditorPageTests(TestCase):
+    def test_editor_page_and_script_are_served(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "TexFlow")
+        self.assertContains(response, "/static/editor.js")
+        self.assertContains(response, 'id="latex-source"')
+        self.assertContains(response, 'id="compile-button"')
+        self.assertContains(response, 'id="pdf-preview"')
+        self.assertIsNotNone(finders.find("editor.js"))
