@@ -3,7 +3,6 @@ FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    DJANGO_DB_PATH=/data/db.sqlite3 \
     DJANGO_MEDIA_ROOT=/media
 
 RUN apt-get update \
@@ -25,8 +24,8 @@ COPY . .
 
 RUN groupadd --system app \
     && useradd --system --gid app --home-dir /app app \
-    && mkdir -p /data /media \
-    && chown app:app /data /media
+    && mkdir -p /media \
+    && chown app:app /media
 
 USER app
 

@@ -2,20 +2,42 @@ services:
   backend:
     build: .
     init: true
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "${TEXFLOW_PORT:-8000}:8000"
     environment:
       DJANGO_DEBUG: "true"
       DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      POSTGRES_DB: "${POSTGRES_DB:-texflow}"
+      POSTGRES_USER: "${POSTGRES_USER:-texflow}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-texflow-dev-password}"
+      POSTGRES_HOST: "db"
+      POSTGRES_PORT: "5432"
       PDFLATEX_COMMAND: "pdflatex"
       PDFLATEX_TIMEOUT: "20"
     volumes:
-      - database:/data
       - compiled-pdfs:/media
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
 
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-texflow}"
+      POSTGRES_USER: "${POSTGRES_USER:-texflow}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-texflow-dev-password}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
 volumes:
-  database:
+  postgres-data:
   compiled-pdfs:
