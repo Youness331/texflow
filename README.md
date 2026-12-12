@@ -7,19 +7,24 @@ and downloading generated PDFs.
 
 Docker Compose builds the Django backend with `pdflatex` and common TeX Live
 collections, including the extra LaTeX packages and TikZ used by CV templates.
-You do not need to install Python or a TeX distribution on your machine.
-If you already have an older image, rebuild it with `docker compose up --build`;
-your database and compiled-PDF volumes are preserved.
+It also runs PostgreSQL in a separate container on the private Compose network;
+the database port is not exposed on the host. You do not need to install Python,
+PostgreSQL, or a TeX distribution on your machine.
 
 ```powershell
 docker compose up --build
 ```
 
 Open `http://127.0.0.1:8000/` for the editor or
-`http://127.0.0.1:8000/api/documents/` for the API. The container runs database
-migrations on startup. Docker named volumes keep the SQLite database and
-compiled PDFs between restarts; `docker compose down` stops the service without
-deleting that data.
+`http://127.0.0.1:8000/api/documents/` for the API. The backend waits for
+PostgreSQL to become healthy and runs database migrations on startup. Docker
+named volumes keep PostgreSQL data and compiled PDFs between restarts;
+`docker compose down` stops the services without deleting that data.
+
+The Compose setup uses the development database credentials `texflow` /
+`texflow-dev-password`. Set `POSTGRES_DB`, `POSTGRES_USER`, and
+`POSTGRES_PASSWORD` in the environment before starting Compose to override
+them; use a strong password outside local development.
 
 If port 8000 is already in use, choose another host port in PowerShell:
 
@@ -32,7 +37,7 @@ The editor and API will then be available on port 8001.
 
 ## Requirements and local setup
 
-- Python 3.10+
+- Python 3.10+ and a PostgreSQL server
 - A `pdflatex` executable available on `PATH` (only when running Django
   directly on the host; the Docker image includes it)
 
@@ -42,13 +47,19 @@ From the project directory:
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+$env:POSTGRES_DB = "texflow"
+$env:POSTGRES_USER = "texflow"
+$env:POSTGRES_PASSWORD = "texflow-dev-password"
+$env:POSTGRES_HOST = "localhost"
+$env:POSTGRES_PORT = "5432"
 python manage.py migrate
 python manage.py runserver
 ```
 
-The API is available at `http://127.0.0.1:8000/api/`. Configure the compiler
-with `PDFLATEX_COMMAND` if it is not on `PATH`; `PDFLATEX_TIMEOUT` sets the
-compilation timeout in seconds (default: 20).
+These environment variables must match a PostgreSQL database reachable from
+your host. The API is available at `http://127.0.0.1:8000/api/`. Configure the
+compiler with `PDFLATEX_COMMAND` if it is not on `PATH`; `PDFLATEX_TIMEOUT`
+sets the compilation timeout in seconds (default: 20).
 
 ## Browser editor
 
