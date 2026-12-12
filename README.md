@@ -20,6 +20,8 @@ Open `http://127.0.0.1:8000/` for the editor or
 PostgreSQL to become healthy and runs database migrations on startup. Docker
 named volumes keep PostgreSQL data and compiled PDFs between restarts;
 `docker compose down` stops the services without deleting that data.
+Existing SQLite data is not imported automatically; export/import any data you
+need to keep before switching to this setup.
 
 The Compose setup uses the development database credentials `texflow` /
 `texflow-dev-password`. Set `POSTGRES_DB`, `POSTGRES_USER`, and
